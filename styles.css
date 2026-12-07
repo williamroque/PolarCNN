@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root {
+  --slide-bg: #ffffff;
+  --text-color: #000000;
+  --font-sans: 'Bierstadt', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+
+html,
+body {
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--text-color);
+}
+
+.reveal {
+  font-family: var(--font-sans);
+  color: var(--text-color);
+  font-size: 18px;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  width: 960px;
+  height: 540px;
+  padding: 0;
+  margin: 0;
+  background: var(--slide-bg);
+  color: var(--text-color);
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Override reveal.js defaults */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal p,
+.reveal ul,
+.reveal li {
+  font-family: var(--font-sans);
+  color: var(--text-color);
+  text-transform: none;
+  letter-spacing: normal;
+  margin: 0;
+  padding: 0;
+}
+
+.reveal code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: var(--text-color);
+}
+
+.reveal pre {
+  font-family: var(--font-mono);
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: var(--text-color);
+  width: auto;
+}
+
+.reveal img {
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  max-width: none;
+  max-height: none;
+}
+
+.reveal a {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+/* Shared chrome */
+.top-bar {
+  position: absolute;
+  top: 40px;
+  left: 40.8px;
+  width: 878.2px;
+  height: 11.8px;
+  background: #000000;
+}
+
+.top-bar-short {
+  width: 494.6px;
+}
+
+.slide-num {
+  position: absolute;
+  bottom: 19px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  line-height: 1.15;
+  color: #000000;
+}
+
+.slide-num-corner {
+  position: absolute;
+  right: 14.6px;
+  bottom: 15.2px;
+  font-size: 9px;
+  line-height: 1.15;
+  color: #000000;
+}
+
+.slide-num-corner.white {
+  color: #ffffff;
+}
+
+.slide-title {
+  position: absolute;
+  top: 76px;
+  left: 48.2px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Section divider slides */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+
+.section-divider h1 {
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1.14;
+}
+
+.section-divider.regular h1 {
+  font-weight: 400;
+}
+
+/* Slide 1: Cover */
+.cover-image {
+  position: absolute;
+  left: 42.2px;
+  top: 40px;
+  width: 497.9px;
+  height: 452.4px;
+  object-fit: cover;
+}
+
+.cover-right-top-bar {
+  position: absolute;
+  left: 580.2px;
+  top: 40px;
+  width: 337.6px;
+  height: 11.8px;
+  background: #000000;
+}
+
+.cover-title {
+  position: absolute;
+  left: 584px;
+  top: 80.9px;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.14;
+}
+
+.cover-links {
+  position: absolute;
+  left: 584px;
+  top: 174px;
+  width: 333px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cover-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border: 1.5px solid #000000;
+  font-size: 14px;
+  font-weight: 700;
+  color: #000000;
+  background: #ffffff;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cover-link:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.cover-link-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cover-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.cover-link-meta {
+  font-size: 11.5px;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.cover-subtitle {
+  position: absolute;
+  left: 583.9px;
+  top: 402.1px;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.cover-right-bottom-bar {
+  position: absolute;
+  left: 580.8px;
+  top: 488.8px;
+  width: 339.1px;
+  height: 3.6px;
+  background: #000000;
+}
+
+/* Slide 2: TOC */
+.toc-grid {
+  position: absolute;
+  top: 164px;
+  left: 70px;
+  right: 70px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 40px;
+}
+
+.toc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toc-item {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  line-height: 1.15;
+  padding: 2px 0;
+}
+
+.toc-item:hover .toc-label {
+  text-decoration: underline;
+}
+
+.toc-page {
+  width: 76px;
+  text-align: right;
+  font-weight: 400;
+  padding-right: 14px;
+  flex-shrink: 0;
+}
+
+.toc-divider {
+  width: 2px;
+  height: 41px;
+  background: #000000;
+  margin-right: 36px;
+  flex-shrink: 0;
+}
+
+.toc-label {
+  font-weight: 700;
+}
+
+/* Bullet lists */
+ul.clean-list {
+  list-style: disc;
+  padding-left: 22px;
+  margin: 0;
+}
+
+ul.clean-list li {
+  margin-bottom: 12px;
+  line-height: 1.28;
+}
+
+ul.clean-list li:last-child {
+  margin-bottom: 0;
+}
+
+ul.clean-list ul {
+  list-style: disc;
+  padding-left: 24px;
+  margin-top: 6px;
+}
+
+/* Slide 6: Core areas */
+.core-banner {
+  position: absolute;
+  left: 344.8px;
+  top: 163.3px;
+  width: 270.4px;
+  height: 48.9px;
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.three-cols {
+  position: absolute;
+  top: 253px;
+  left: 112px;
+  right: 112px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 36px;
+}
+
+.three-cols h3 {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* Citations */
+.citation {
+  font-size: 11px;
+  line-height: 1.24;
+}
+
+.citation-lg {
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+/* Math blocks */
+.math-block {
+  text-align: center;
+  font-size: 18px;
+}
+
+.math-block .katex {
+  font-size: 1.05em;
+}
+
+.math-block .katex-display {
+  margin: 0;
+}
+
+/* Q&A blocks */
+.qa-item {
+  margin-bottom: 18px;
+}
+
+.qa-q {
+  font-size: 18px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.24;
+  margin-bottom: 3px;
+}
+
+.qa-a {
+  font-size: 18px;
+  line-height: 1.24;
+}
+
+.qa-a-prefix {
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Slide 28: TOML config */
+.toml-grid {
+  position: absolute;
+  top: 144px;
+  left: 52.8px;
+  right: 44px;
+  display: grid;
+  grid-template-columns: 565px 1fr;
+  column-gap: 18px;
+}
+
+.reveal pre.toml-pre {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.26;
+  white-space: pre;
+  margin: 0;
+}
+
+/* Slide 32: Full bleed */
+.full-bleed-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 960px;
+  height: 540px;
+  object-fit: cover;
+}

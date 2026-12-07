@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>PolarCNN — An auditable pipeline for novel rare galaxy detection</title>
+  <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css'>
+  <link rel='stylesheet' href='styles.css'>
+</head>
+<body>
+  <div class='reveal'>
+    <div class='slides'>
+
+      <!-- Slide 1: Cover -->
+      <section id='slide-1'>
+        <img class='cover-image' src='assets/images/page_01_img_1.jpeg' alt='Polar-ring galaxy NGC 660'>
+        <div class='cover-right-top-bar'></div>
+        <h1 class='cover-title'>PolarCNN</h1>
+        <div class='cover-links'>
+          <a class='cover-link' href='https://github.com/williamroque/PolarCNN-Scripts' target='_blank' rel='noopener noreferrer'>
+            <span class='cover-link-left'>
+              <svg viewBox='0 0 16 16' aria-hidden='true'><path d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z'></path></svg>
+              <span>PolarCNN-Scripts</span>
+            </span>
+            <span class='cover-link-meta'>GitHub &rarr;</span>
+          </a>
+          <a class='cover-link' href='https://github.com/williamroque/PolarFunnelCNN' target='_blank' rel='noopener noreferrer'>
+            <span class='cover-link-left'>
+              <svg viewBox='0 0 16 16' aria-hidden='true'><path d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z'></path></svg>
+              <span>PolarFunnelCNN</span>
+            </span>
+            <span class='cover-link-meta'>GitHub &rarr;</span>
+          </a>
+          <a class='cover-link' href='https://github.com/williamroque/PolarRankCNN' target='_blank' rel='noopener noreferrer'>
+            <span class='cover-link-left'>
+              <svg viewBox='0 0 16 16' aria-hidden='true'><path d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z'></path></svg>
+              <span>PolarRankCNN</span>
+            </span>
+            <span class='cover-link-meta'>GitHub &rarr;</span>
+          </a>
+          <a class='cover-link' href='https://pypi.org/project/lare/' target='_blank' rel='noopener noreferrer'>
+            <span class='cover-link-left'>
+              <svg viewBox='0 0 16 16' aria-hidden='true'><path d='M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5 8 5.961 14.154 3.5 8.186 1.113zM15 4.239l-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464L7.443.184z'></path></svg>
+              <span>LARE</span>
+            </span>
+            <span class='cover-link-meta'>PyPI &rarr;</span>
+          </a>
+        </div>
+        <p class='cover-subtitle'>An auditable pipeline for novel<br>rare galaxy detection</p>
+        <div class='cover-right-bottom-bar'></div>
+      </section>
+
+      <!-- Slide 2: Table of Contents -->
+      <section id='slide-2'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Table of Contents</h2>
+        <div class='toc-grid'>
+          <div class='toc-col'>
+            <a class='toc-item' href='#/slide-3'>
+              <span class='toc-page'>p. 3</span>
+              <span class='toc-divider'></span>
+              <span class='toc-label'>Introduction</span>
+            </a>
+            <a class='toc-item' href='#/slide-8'>
+              <span class='toc-page'>p. 8</span>
+              <span class='toc-divider'></span>
+              <span class='toc-label'>Preprocessing</span>
+            </a>
+            <a class='toc-item' href='#/slide-12'>
+              <span class='toc-page'>p. 12</span>
+              <span class='toc-divider'></span>
+              <span class='toc-label'>PolarFunnelCNN</span>
+            </a>
+            <a class='toc-item' href='#/slide-19'>
+              <span class='toc-page'>p. 19</span>
+              <span class='toc-divider'></span>
+              <span class='toc-label'>PolarRankCNN</span>
+            </a>
+            <a class='toc-item' href='#/slide-25'>
+              <span class='toc-page'>p. 25</span>
+              <span class='toc-divider'></span>
+              <span class='toc-label'>LARE</span>
+            </a>
+          </div>
+          <div class='toc-col'>
+            <a class='toc-item' href='#/slide-31'>
+              <span class='toc-page'>p. 31</span>
+              <span class='toc-divider'></span>
+              <span class='toc-label'>Preliminary Results</span>
+            </a>
+          </div>
+        </div>
+        <div class='slide-num'>2</div>
+      </section>
+
+      <!-- Slide 3: Introduction -->
+      <section id='slide-3'>
+        <div class='top-bar'></div>
+        <div class='section-divider'><h1>Introduction</h1></div>
+        <div class='slide-num'>3</div>
+      </section>
+
+      <!-- Slide 4: Background—CNN 1 -->
+      <section id='slide-4'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Background—CNN 1</h2>
+        <div style='position:absolute; left:68.6px; top:166px; width:465px; font-size:17px;'>
+          <ul class='clean-list'>
+            <li>Two classes: PSG vs. non-PSG</li>
+            <li>4 convolutional blocks, each containing two Conv2D layers with batch normalization, ReLU activation, max-pooling, and dropout layers</li>
+            <li>Trained on 12,688 augmented images from DESI (342 PSGs / 2500 non-PSGs in 256 x 256 px), BCE loss function, Adam optimizer, dynamic learning-rate scheduler, 200 epochs</li>
+            <li>Accuracy of 93.4%, produced many false positives (737 &rarr; 21), but reduced original SGA set by a lot (383,620 &rarr; 737)</li>
+            <li><strong>Good at reducing the dataset</strong></li>
+          </ul>
+        </div>
+        <img src='assets/images/page_04_img_1.jpeg' alt='CNN 1 Architecture' style='position:absolute; left:623.8px; top:112.7px; width:202.4px; height:368.2px; object-fit:contain;'>
+        <div class='slide-num'>4</div>
+      </section>
+
+      <!-- Slide 5: Background—CNN 2 -->
+      <section id='slide-5'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Background—CNN 2</h2>
+        <div style='position:absolute; left:71px; top:166px; width:455px; font-size:17px;'>
+          <ul class='clean-list' style='font-size:17px;'>
+            <li style='margin-bottom:13px;'>Transfer learning with pre-trained ResNet50 (using head with 5-output layer + softmax)</li>
+            <li style='margin-bottom:13px;'>Uses 5 galaxy classes (E, Irr, S0, PSG, S) instead of binary classifier</li>
+            <li style='margin-bottom:13px;'>Inference over SGA produced 1,505 candidates out of 383,620—only 54 were true positives</li>
+            <li style='margin-bottom:13px;'>Recall rate of 97.4% (meaning most true PSGs were properly recovered) and precision of 92.5% for PSG class</li>
+            <li style='margin-bottom:13px;'>Harrison's CNN is better in a sense (more overall PSGs found), but still suffers from false positives</li>
+            <li><strong>Good at producing many candidates</strong></li>
+          </ul>
+        </div>
+        <img src='assets/images/page_05_img_1.jpeg' alt='ResNet50 Architecture' style='position:absolute; left:580.6px; top:183.1px; width:366px; height:208.6px; object-fit:contain;'>
+        <div class='slide-num'>5</div>
+      </section>
+
+      <!-- Slide 6: PolarCNN: A new approach -->
+      <section id='slide-6'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>PolarCNN: A new approach</h2>
+        <div class='core-banner'>Core areas of improvement</div>
+        <div class='three-cols'>
+          <div>
+            <h3>Data</h3>
+            <ul class='clean-list' style='font-size:14px;'>
+              <li>Space- instead of ground-based data</li>
+              <li>FITS instead of lossy image formats</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Architecture</h3>
+            <ul class='clean-list' style='font-size:11px;'>
+              <li style='margin-bottom:9px;'>Modernized CNN with ConvNeXt, CBAM, and Bayesian statistics</li>
+              <li style='margin-bottom:9px;'>Weighted focal loss for class imbalance (phase 1)</li>
+              <li style='margin-bottom:9px;'>Metric learning for better model geometry (phase 2)</li>
+              <li>More physical and interpretable inference outputs</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Analysis</h3>
+            <ul class='clean-list' style='font-size:13px;'>
+              <li style='margin-bottom:10px;'>Intelligent candidate filtering and ranking instead of rigid classification (auditable inference results are more useful for discovery than argmax)</li>
+              <li>Easy-to-use package for rapid candidate auditing and analysis (LARE)</li>
+            </ul>
+          </div>
+        </div>
+        <div class='slide-num'>6</div>
+      </section>
+
+      <!-- Slide 7: PolarCNN outline -->
+      <section id='slide-7'>
+        <div class='top-bar top-bar-short'></div>
+        <h2 class='slide-title'>PolarCNN outline</h2>
+        <div style='position:absolute; left:48.2px; top:208px; width:475px; font-size:18px;'>
+          <ul class='clean-list'>
+            <li style='margin-bottom:14px;'>Pure argmax-style classification is opaque and brittle</li>
+            <li style='margin-bottom:14px;'>So far, models have been best at reducing datasets &rarr; not producing folders of perfect candidates</li>
+            <li style='margin-bottom:14px;'>We should improve models as much as possible, but lean into strengths</li>
+            <li><strong>PolarCNN produces good candidates, rates them with coherent metrics, and makes it easy for researchers to review them for actual science discoveries</strong></li>
+          </ul>
+        </div>
+        <img src='assets/images/page_07_img_1.png' alt='PolarCNN Pipeline Outline' style='position:absolute; left:624px; top:39.8px; width:247.4px; height:460.4px; object-fit:contain;'>
+        <div class='slide-num-corner'>7</div>
+      </section>
+
+      <!-- Slide 8: Preprocessing -->
+      <section id='slide-8'>
+        <div class='top-bar'></div>
+        <div class='section-divider'><h1>Preprocessing</h1></div>
+        <div class='slide-num'>8</div>
+      </section>
+
+      <!-- Slide 9: Preprocessing Method -->
+      <section id='slide-9'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Method</h2>
+        <p style='position:absolute; left:163.7px; top:174px; font-size:18px;'><strong>Key issue:</strong> images are variable in size, but architecture requires 224x224</p>
+        <ul class='clean-list' style='position:absolute; left:163.7px; top:216.5px; font-size:18px;'>
+          <li style='margin-bottom:3px;'>Interpolation-based resizing would break the data</li>
+          <li style='margin-bottom:3px;'>Zero-padding would introduce sharp edges</li>
+          <li>Border mirroring could introduce artifacts</li>
+        </ul>
+        <p style='position:absolute; left:163.7px; top:312px; font-size:18px;'><strong>Current solution:</strong></p>
+        <img src='assets/images/page_09_img_1.png' alt='FITS Preprocessing Flowchart' style='position:absolute; left:70.6px; top:339.1px; width:818.8px; height:123.9px; object-fit:contain;'>
+        <div class='slide-num'>9</div>
+      </section>
+
+      <!-- Slide 10: Preprocessing Example -->
+      <section id='slide-10'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Example</h2>
+        <img src='assets/images/page_10_img_1.jpeg' alt='Original FITS crop' style='position:absolute; left:144.1px; top:177.9px; width:257.3px; height:257.3px; object-fit:cover;'>
+        <svg viewBox='0 0 118 30' style='position:absolute; left:421.1px; top:287.7px; width:117.8px; height:28.7px;'>
+          <line x1='0' y1='15' x2='101' y2='15' stroke='#000000' stroke-width='4.5'/>
+          <polygon points='99,2 118,15 99,28' fill='#000000'/>
+        </svg>
+        <img src='assets/images/page_10_img_2.jpeg' alt='Preprocessed 224x224 FITS' style='position:absolute; left:558.6px; top:177.9px; width:257.3px; height:257.3px; object-fit:cover;'>
+        <div class='slide-num'>10</div>
+      </section>
+
+      <!-- Slide 11: Preprocessing Q&A -->
+      <section id='slide-11'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Q&amp;A</h2>
+        <div style='position:absolute; left:48.2px; top:163.9px; width:400px;'>
+          <div class='qa-q'>Q: Why bother with FITS images instead of JPGs or PNGs?</div>
+          <div class='qa-a'><span class='qa-a-prefix'>A:</span> Modern daily-use image formats employ lossy compression algorithms, produce subtle image artifacts, and cannot reliably capture subtle brightness variations in astronomical datasets.</div>
+        </div>
+        <div style='position:absolute; left:487.2px; top:163.9px; width:425px;'>
+          <div class='qa-q'>Q: There’s a lot of data—how do I preprocess it all?</div>
+          <div class='qa-a'><span class='qa-a-prefix'>A:</span> Clone <em>PolarCNN-Scripts</em> to find our multi-threaded <em>preprocess_fits.py</em> script, which can go through large datasets fairly quickly.</div>
+        </div>
+        <div style='position:absolute; left:247.1px; top:321.6px; width:470px;'>
+          <div class='qa-q'>Q: Why do we have to preprocess the FITS images?</div>
+          <div class='qa-a'><span class='qa-a-prefix'>A:</span> Neural network architectures require specific input dimensions (224x224 in our case). We must carefully resize the images to fit these dimensions without compromising the data’s integrity.</div>
+        </div>
+        <div class='slide-num'>11</div>
+      </section>
+
+      <!-- Slide 12: PolarFunnelCNN -->
+      <section id='slide-12'>
+        <div class='top-bar'></div>
+        <div class='section-divider'><h1>PolarFunnelCNN</h1></div>
+        <div class='slide-num'>12</div>
+      </section>
+
+      <!-- Slide 13: PolarFunnelCNN Architecture -->
+      <section id='slide-13'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Architecture</h2>
+        <img src='assets/images/page_13_img_1.png' alt='PolarFunnelCNN Architecture' style='position:absolute; left:109.7px; top:134.6px; width:740.4px; height:329.1px; object-fit:contain;'>
+        <div class='citation' style='position:absolute; left:114.8px; top:437.2px; width:355px;'>
+          <strong>ConvNeXt</strong><br>
+          Liu, Z., Mao, H., Wu, C. Y., Feichtenhofer, C., Darrell, T., &amp; Xie, S. (2022). A ConvNet for the 2020s. In <em>Proceedings of the IEEE/CVF conference on computer vision and pattern recognition</em> (pp. 11976-11986).
+        </div>
+        <div class='citation' style='position:absolute; left:487.2px; top:435px; width:355px;'>
+          <strong>CBAM</strong><br>
+          Woo, S., Park, J., Lee, J. Y., &amp; Kweon, I. S. (2018). CBAM: Convolutional block attention module. In <em>Proceedings of the European conference on computer vision (ECCV)</em> (pp. 3-19).
+        </div>
+        <div class='slide-num'>13</div>
+      </section>
+
+      <!-- Slide 14: Training—Imbalance -->
+      <section id='slide-14'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Training—Imbalance</h2>
+        <p style='position:absolute; left:163.7px; top:174px; font-size:18px;'><strong>Key issue:</strong> huge class imbalance between normal and rare galaxies</p>
+        <ul class='clean-list' style='position:absolute; left:163.7px; top:216.5px; width:585px; font-size:18px;'>
+          <li style='margin-bottom:4px;'>Cross entropy loss quickly learns to classify <em>everything</em> as normal</li>
+          <li>Standard loss functions cause rare galaxies to have minimal impact on training</li>
+        </ul>
+        <p style='position:absolute; left:163.7px; top:312px; font-size:18px;'><strong>Current solution:</strong></p>
+        <p style='position:absolute; left:0; right:0; top:347.8px; text-align:center; font-size:18px;'>Weighted Focal Loss</p>
+        <div class='math-block' style='position:absolute; left:0; right:0; top:375px;'>
+          $$\mathrm{FL}(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t)$$
+        </div>
+        <div class='citation-lg' style='position:absolute; left:207px; top:433.1px; width:535px;'>
+          Lin, T. Y., Goyal, P., Girshick, R., He, K., &amp; Dollár, P. (2017). Focal loss for dense object detection. In <em>Proceedings of the IEEE international conference on computer vision</em> (pp. 2980-2988).
+        </div>
+        <div class='slide-num'>14</div>
+      </section>
+
+      <!-- Slide 15: Training—Calibration -->
+      <section id='slide-15'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Training—Calibration</h2>
+        <p style='position:absolute; left:163.7px; top:157px; width:585px; font-size:18px; line-height:1.24;'><strong>Key issue:</strong> ConvNeXt (and other modern CV models in general) are poorly calibrated</p>
+        <ul class='clean-list' style='position:absolute; left:163.7px; top:221.5px; width:600px; font-size:18px;'>
+          <li style='margin-bottom:4px;'>They are often overconfident &rarr; sometimes 99% confident about a totally wrong inference</li>
+          <li>For our funnel thresholds, we need more reliable probabilities</li>
+        </ul>
+        <p style='position:absolute; left:163.7px; top:304px; font-size:18px;'><strong>Current solution:</strong></p>
+        <p style='position:absolute; left:0; right:0; top:340px; text-align:center; font-size:18px;'>Temperature Scaling: No inference-time overhead!</p>
+        <div class='math-block' style='position:absolute; left:0; right:0; top:376px;'>
+          $$\hat{P}(y = c \mid \mathbf{x}) = \frac{\exp(z_c / T)}{\sum_{j=0}^{2} \exp(z_j / T)}$$
+        </div>
+        <div class='citation-lg' style='position:absolute; left:195px; top:450px; width:570px;'>
+          Guo, C., Pleiss, G., Sun, Y., &amp; Weinberger, K. Q. (2017). On calibration of modern neural networks. In <em>International conference on machine learning</em> (pp. 1321-1330). PMLR.
+        </div>
+        <div class='slide-num'>15</div>
+      </section>
+
+      <!-- Slide 16: PolarFunnelCNN Usage -->
+      <section id='slide-16'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Usage</h2>
+        <p style='position:absolute; left:72px; top:184.8px; width:340px; font-size:16.5px; line-height:1.24;'>After running the preprocessing script over the dataset (in the case of FITS):</p>
+        <ul class='clean-list' style='position:absolute; left:72px; top:249.4px; width:340px; font-size:16.5px;'>
+          <li style='margin-bottom:4px;'><strong>Clone</strong> the PolarFunnelCNN repository</li>
+          <li style='margin-bottom:4px;'><strong>Install packages</strong> in <code>requirements.txt</code> (preferably in <code>virtualenv</code>)</li>
+          <li style='margin-bottom:4px;'>Place desired <strong>model checkpoint</strong> inside <code>checkpoints/</code> directory</li>
+          <li><strong>Run</strong> <code>funnel.py</code> script (run with <code>--help</code> for options)</li>
+        </ul>
+        <img src='assets/images/page_16_img_1.png' alt='PolarFunnelCNN CLI usage' style='position:absolute; left:424.1px; top:105.7px; width:519.1px; height:382.8px; object-fit:contain;'>
+        <div class='slide-num'>16</div>
+      </section>
+
+      <!-- Slide 17: PolarFunnelCNN Results -->
+      <section id='slide-17'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Results</h2>
+        <h3 style='position:absolute; left:225.5px; top:156px; font-size:18px; font-weight:700;'>Outputs</h3>
+        <p style='position:absolute; left:55.6px; top:196px; width:410px; font-size:16.5px; line-height:1.22;'>PolarFunnelCNN produces a <em>.csv</em> with the following columns:</p>
+        <ul class='clean-list' style='position:absolute; left:55.6px; top:252px; width:410px; font-size:16.5px; line-height:1.22;'>
+          <li style='margin-bottom:4px;'><strong><em>filepath:</em></strong> Path to the analyzed image (serves as primary ID)</li>
+          <li style='margin-bottom:4px;'><strong><em>prob_class_0 (PSG + PTS):</em></strong> Calibrated inferred probability of image belonging to class 0</li>
+          <li style='margin-bottom:4px;'><strong><em>prob_class_1 (Ring):</em></strong> Same for class 1</li>
+          <li style='margin-bottom:4px;'><strong><em>prob_class_2 (Normal):</em></strong> Same for class 2</li>
+          <li style='margin-bottom:4px;'><strong><em>attention_npy:</em></strong> Captured CBAM attention map for model transparency (<em>.npy</em> format)</li>
+          <li><strong><em>attention_png:</em></strong> Same (<em>.png</em> format)</li>
+        </ul>
+        <h3 style='position:absolute; left:683.4px; top:156px; font-size:18px; font-weight:700;'>Metrics</h3>
+        <p style='position:absolute; left:531.8px; top:196px; font-size:16.5px;'>Test metrics:</p>
+        <ul class='clean-list' style='position:absolute; left:531.8px; top:236px; width:350px; font-size:16.5px; line-height:1.22;'>
+          <li style='margin-bottom:4px;'><strong><em>Checkpoint:</em></strong> #017</li>
+          <li style='margin-bottom:4px;'><strong><em>Total epochs:</em></strong> 50</li>
+          <li style='margin-bottom:4px;'><strong><em>Best epoch:</em></strong> 21</li>
+          <li style='margin-bottom:4px;'><strong><em>Accuracy:</em></strong> 89.33%</li>
+          <li style='margin-bottom:4px;'><strong><em>Precision:</em></strong> 52.82%</li>
+          <li style='margin-bottom:4px;'><strong><em>Recall:</em></strong> 78.99%</li>
+          <li style='margin-bottom:4px;'><strong><em>F1 score:</em></strong> 59.77%</li>
+          <li><strong><em>AUROC:</em></strong> 0.9494</li>
+        </ul>
+        <div class='slide-num'>17</div>
+      </section>
+
+      <!-- Slide 18: PolarFunnelCNN Q&A -->
+      <section id='slide-18'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Q&amp;A</h2>
+        <div style='position:absolute; left:48.2px; top:148px; width:415px;'>
+          <div class='qa-item' style='margin-bottom:14px;'>
+            <div class='qa-q' style='font-size:16.5px; line-height:1.22;'>Q: Why not use binary rare/not rare classifier for funnel stage?</div>
+            <div class='qa-a' style='font-size:16.5px; line-height:1.22;'><span class='qa-a-prefix'>A:</span> Since PSG/PTS-type galaxies and ring galaxies are visually distinct, forcing them into one category would degrade the model’s latent space geometry.</div>
+          </div>
+          <div class='qa-item' style='margin-bottom:0;'>
+            <div class='qa-q' style='font-size:16.5px; line-height:1.22;'>Q: If recall is 73%, doesn’t that mean we lose potential rare galaxy candidates downstream?</div>
+            <div class='qa-a' style='font-size:16.5px; line-height:1.22;'><span class='qa-a-prefix'>A:</span> Though recall is 73% during training, we can choose whatever probability threshold we like during inference, balancing risk of losing candidates with output pool size dynamically. Recall can be boosted artificially during training, but this might happen at the risk of overfitting.</div>
+          </div>
+        </div>
+        <div style='position:absolute; left:494.5px; top:148px; width:415px;'>
+          <div class='qa-item' style='margin-bottom:14px;'>
+            <div class='qa-q' style='font-size:16.5px; line-height:1.22;'>Q: Why focus so much on adding attention mechanisms to PolarFunnelCNN?</div>
+            <div class='qa-a' style='font-size:16.5px; line-height:1.22;'><span class='qa-a-prefix'>A:</span> Low-surface-brightness (LSB) features that characterize PSG/PTS-type galaxies are quite long-ranging compared to the central bulge. By adding attention, the model is better able to understand dependencies across the image.</div>
+          </div>
+          <div class='qa-item' style='margin-bottom:0;'>
+            <div class='qa-q' style='font-size:16.5px; line-height:1.22;'>Q: Why have an additional step after PolarFunnelCNN?</div>
+            <div class='qa-a' style='font-size:16.5px; line-height:1.22;'><span class='qa-a-prefix'>A:</span> This model was primarily designed to understand and reject large quantities of normal galaxies in datasets. Finer separations between rare galaxy candidates should be handled by PolarRankCNN.</div>
+          </div>
+        </div>
+        <div class='slide-num'>18</div>
+      </section>
+
+      <!-- Slide 19: PolarRankCNN -->
+      <section id='slide-19'>
+        <div class='top-bar'></div>
+        <div class='section-divider'><h1>PolarRankCNN</h1></div>
+        <div class='slide-num'>19</div>
+      </section>
+
+      <!-- Slide 20: PolarRankCNN Architecture -->
+      <section id='slide-20'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Architecture</h2>
+        <img src='assets/images/page_20_img_1.png' alt='PolarRankCNN Architecture' style='position:absolute; left:173.8px; top:118.8px; width:612.2px; height:302.4px; object-fit:contain;'>
+        <div class='citation' style='position:absolute; left:301px; top:429px; width:360px;'>
+          <strong>ArcFace</strong><br>
+          Deng, J., Guo, J., &amp; Zafeiriou, S. (2019). ArcFace: Additive angular margin loss for deep face recognition. In <em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition</em> (pp. 4690-4699).
+        </div>
+        <div class='slide-num'>20</div>
+      </section>
+
+      <!-- Slide 21: PolarRankCNN Training -->
+      <section id='slide-21'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Training</h2>
+        <p style='position:absolute; left:162px; top:204.7px; font-size:18px;'>Relatively straightforward training:</p>
+        <ul class='clean-list' style='position:absolute; left:162px; top:247.2px; width:635px; font-size:18px;'>
+          <li style='margin-bottom:4px;'>Trained on the same dataset as PolarFunnelCNN, but <strong>without normal galaxies</strong> &rarr; because ArcFace works by creating and comparing with high-dimensional vector class prototypes on a hypersphere, negative examples are not necessary</li>
+          <li>ArcFace loss is used directly without a focal term, since severe class imbalance is no longer present</li>
+        </ul>
+        <div class='slide-num'>21</div>
+      </section>
+
+      <!-- Slide 22: PolarRankCNN Usage -->
+      <section id='slide-22'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Usage</h2>
+        <p style='position:absolute; left:72px; top:184.8px; width:340px; font-size:16.5px; line-height:1.24;'>After running and saving output from PolarFunnelCNN:</p>
+        <ul class='clean-list' style='position:absolute; left:72px; top:249.4px; width:340px; font-size:16.5px;'>
+          <li style='margin-bottom:4px;'><strong>Clone</strong> the PolarRankCNN repository</li>
+          <li style='margin-bottom:4px;'><strong>Install packages</strong> in <code>requirements.txt</code> (preferably in <code>virtualenv</code>)</li>
+          <li style='margin-bottom:4px;'>Place desired <strong>model checkpoint</strong> inside <code>checkpoints/</code> directory</li>
+          <li><strong>Run</strong> <code>rank.py</code> script (run with <code>--help</code> for options)</li>
+        </ul>
+        <img src='assets/images/page_22_img_1.png' alt='PolarRankCNN CLI usage' style='position:absolute; left:424.1px; top:109.2px; width:507.9px; height:374.6px; object-fit:contain;'>
+        <div class='slide-num'>22</div>
+      </section>
+
+      <!-- Slide 23: PolarRankCNN Results -->
+      <section id='slide-23'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Results</h2>
+        <h3 style='position:absolute; left:225.5px; top:156px; font-size:18px; font-weight:700;'>Outputs</h3>
+        <p style='position:absolute; left:55.6px; top:196px; width:410px; font-size:16.5px; line-height:1.22;'>PolarRankCNN produces a <em>.csv</em> with the following columns:</p>
+        <ul class='clean-list' style='position:absolute; left:55.6px; top:252px; width:410px; font-size:16.5px; line-height:1.22;'>
+          <li style='margin-bottom:4px;'><strong><em>filepath:</em></strong> Path to the analyzed image (serves as primary ID)</li>
+          <li style='margin-bottom:4px;'><strong><em>sim_class_0 (PSG):</em></strong> Cosine similarity to learned class 0 prototype vector</li>
+          <li style='margin-bottom:4px;'><strong><em>sim_class_1 (PTS):</em></strong> Same for class 1</li>
+          <li style='margin-bottom:4px;'><strong><em>sim_class_2 (Ring):</em></strong> Same for class 2</li>
+          <li style='margin-bottom:4px;'><strong><em>attention_npy:</em></strong> Captured CBAM attention map for model transparency (<em>.npy</em> format)</li>
+          <li><strong><em>attention_png:</em></strong> Same (<em>.png</em> format)</li>
+        </ul>
+        <h3 style='position:absolute; left:683.4px; top:156px; font-size:18px; font-weight:700;'>Metrics</h3>
+        <p style='position:absolute; left:531.8px; top:196px; width:340px; font-size:16.5px; line-height:1.22;'>Metrics for best checkpoint (based on validation set—metrics over test dataset pending architecture freeze):</p>
+        <ul class='clean-list' style='position:absolute; left:531.8px; top:274px; width:350px; font-size:16.5px; line-height:1.22;'>
+          <li style='margin-bottom:4px;'><strong><em>Checkpoint:</em></strong> #008</li>
+          <li style='margin-bottom:4px;'><strong><em>Total epochs:</em></strong> 75</li>
+          <li style='margin-bottom:4px;'><strong><em>Best epoch:</em></strong> 58</li>
+          <li style='margin-bottom:4px;'><strong><em>Accuracy:</em></strong> 93.18%</li>
+          <li style='margin-bottom:4px;'><strong><em>Precision:</em></strong> 91.2%</li>
+          <li style='margin-bottom:4px;'><strong><em>Recall:</em></strong> 86.51%</li>
+          <li style='margin-bottom:4px;'><strong><em>F1 score:</em></strong> 88.24%</li>
+          <li><strong><em>AUROC:</em></strong> 0.9790</li>
+        </ul>
+        <div class='slide-num'>23</div>
+      </section>
+
+      <!-- Slide 24: PolarRankCNN Q&A -->
+      <section id='slide-24'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Q&amp;A</h2>
+        <div style='position:absolute; left:114.8px; top:168px; width:685px;'>
+          <div class='qa-item' style='margin-bottom:24px;'>
+            <div class='qa-q'>Q: Why use ArcFace? Isn’t that for face recognition?</div>
+            <div class='qa-a'><span class='qa-a-prefix'>A:</span> The beauty of ArcFace—a metric learning method based on creating and comparing feature embeddings against class prototype vectors—is that it doesn’t need to learn wrong answers (i.e., unauthorized faces or <em>normal galaxies</em>) to distinguish between correct ones (i.e., authorized faces or <em>rare galaxies</em>).</div>
+          </div>
+          <div class='qa-item'>
+            <div class='qa-q'>Q: Why don’t we calibrate cosine similarity?</div>
+            <div class='qa-a'><span class='qa-a-prefix'>A:</span> Unlike softmax probabilities, which are notoriously overconfident for ConvNeXt and related models, cosine similarity is already an interesting metric. In fact, as a similarity score between galaxies and their class prototypes, it could perhaps be correlated with physically significant indices.</div>
+          </div>
+        </div>
+        <div class='slide-num'>24</div>
+      </section>
+
+      <!-- Slide 25: LARE -->
+      <section id='slide-25'>
+        <div class='top-bar'></div>
+        <div class='section-divider'><h1>LARE</h1></div>
+        <div class='slide-num'>25</div>
+      </section>
+
+      <!-- Slide 26: LARE Introduction -->
+      <section id='slide-26'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Introduction</h2>
+        <p style='position:absolute; left:63.4px; top:155.5px; width:365px; font-size:17px; line-height:1.24;'>LARE is a PyPI package built originally for PolarCNN in particular but designed to be used by researchers in general:</p>
+        <ul class='clean-list' style='position:absolute; left:63.4px; top:241px; width:375px; font-size:17px;'>
+          <li style='margin-bottom:4px;'>Review PolarRankCNN results quickly and intuitively, <strong>confirming or relabeling candidates</strong></li>
+          <li style='margin-bottom:4px;'>Can be configured for <strong>multiple projects</strong> and for use with collaborators</li>
+          <li style='margin-bottom:4px;'>Candidate selection stored reliably in <strong>local database</strong>, eliminating risk of losing work across sessions</li>
+          <li>Customizable web interface for ease of use</li>
+        </ul>
+        <img src='assets/images/page_26_img_1.png' alt='LARE — Label Auditing and Reclassification Environment' style='position:absolute; left:480px; top:212.6px; width:415px; height:148.8px; object-fit:contain;'>
+        <div class='slide-num'>26</div>
+      </section>
+
+      <!-- Slide 27: LARE Configuration -->
+      <section id='slide-27'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Configuration</h2>
+        <p style='position:absolute; left:75.3px; top:182.2px; width:370px; font-size:17px;'>To use LARE with PolarFunnelCNN:</p>
+        <ul class='clean-list' style='position:absolute; left:75.3px; top:224.7px; width:370px; font-size:17px;'>
+          <li style='margin-bottom:4px;'>Install with <code>pip install "lare[fits]"</code></li>
+          <li style='margin-bottom:4px;'>Navigate to your project directory</li>
+          <li>Run <code>lare create</code> and follow the configuration wizard</li>
+        </ul>
+        <img src='assets/images/page_27_img_1.png' alt='LARE Configuration Wizard' style='position:absolute; left:480px; top:124.7px; width:400.5px; height:338.3px; object-fit:contain;'>
+        <div class='slide-num'>27</div>
+      </section>
+
+      <!-- Slide 28: LARE Example Configuration -->
+      <section id='slide-28'>
+        <div class='top-bar'></div>
+        <p style='position:absolute; left:52.8px; top:90.2px; font-size:18px; font-weight:700;'>Example configuration file produced by <code>lare create</code> wizard for reference:</p>
+        <div class='toml-grid'>
+          <pre class='toml-pre'>labels = [
+    { label = "sim_class_0", title = "PSG", shortcut = "s", is_emergent = false },
+    { label = "sim_class_1", title = "PTS", shortcut = "t", is_emergent = false },
+    { label = "sim_class_2", title = "Ring", shortcut = "r", is_emergent = false },
+    { label = "normal", title = "Normal", shortcut = "n", is_emergent = true },
+]
+
+[paths]
+project = "project.lare"
+source_csv = "rank_output.csv"
+image_directory = "data"
+
+[rules]
+filter_method = "GREATEST(sim_class_0, sim_class_1, sim_class_2) &gt; 0"
+ranking_score = "GREATEST(sim_class_0, sim_class_1, sim_class_2)"
+id_column = "filepath"
+id_display_method = "stem"</pre>
+          <pre class='toml-pre'>[[images]]
+column = "filepath"
+title = "Galaxy"
+format = "fits"
+stretching = "asinh"
+min_threshold = 0.5
+max_threshold = 99.5
+subdirectory = "all"
+
+[[images]]
+column = "attention_png"
+title = "Attention (CBAM)"
+format = "png"
+min_threshold = 0.5
+max_threshold = 99.5
+subdirectory = "rank_output_attention"</pre>
+        </div>
+        <div class='slide-num'>28</div>
+      </section>
+
+      <!-- Slide 29: LARE Interface -->
+      <section id='slide-29'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Interface</h2>
+        <p style='position:absolute; left:71.1px; top:152.2px; width:370px; font-size:17px;'>Once configured:</p>
+        <ul class='clean-list' style='position:absolute; left:71.1px; top:194.7px; width:370px; font-size:17px;'>
+          <li style='margin-bottom:4px;'>Execute <code>lare run project.lare</code> (substitute project file name)</li>
+          <li style='margin-bottom:4px;'>Navigate to the local address printed to the console (if browser does not automatically open)</li>
+          <li>Use configured keyboard shortcuts or the buttons to go through candidates!</li>
+        </ul>
+        <img src='assets/images/page_29_img_1.png' alt='LARE Web Interface' style='position:absolute; left:474.5px; top:89.9px; width:444.5px; height:360px; object-fit:contain;'>
+        <div class='slide-num'>29</div>
+      </section>
+
+      <!-- Slide 30: LARE Exporting -->
+      <section id='slide-30'>
+        <div class='top-bar'></div>
+        <h2 class='slide-title'>Exporting</h2>
+        <p style='position:absolute; left:62.7px; top:178.8px; width:425px; font-size:16.5px;'>After reviewing the candidates, export your findings:</p>
+        <ul class='clean-list' style='position:absolute; left:62.7px; top:221.3px; width:425px; font-size:16.5px;'>
+          <li>
+            Run <code>lare export project.lare --strategy csv|copy --output [PATH]</code>
+            <ul>
+              <li style='margin-bottom:4px;'>Use <code>--strategy csv</code> to export your relabeled results to CSV</li>
+              <li>Use <code>--strategy copy</code> to simply copy the candidate images into subdirectories corresponding to their labels</li>
+            </ul>
+          </li>
+        </ul>
+        <img src='assets/images/page_30_img_1.png' alt='LARE Export CLI' style='position:absolute; left:511.8px; top:112.7px; width:428.2px; height:351.7px; object-fit:contain;'>
+        <div class='slide-num'>30</div>
+      </section>
+
+      <!-- Slide 31: Preliminary Results -->
+      <section id='slide-31'>
+        <div class='top-bar'></div>
+        <div class='section-divider regular'><h1>Preliminary<br>Results</h1></div>
+        <div class='slide-num'>31</div>
+      </section>
+
+      <!-- Slide 32: Preliminary Results Infographic -->
+      <section id='slide-32'>
+        <img class='full-bleed-img' src='assets/images/page_32_img_1.jpeg' alt='669,151 previously dismissed reduced to top 1,563 prioritized candidates, yielding 64 novel candidates and 31 anomalous galaxies'>
+        <div class='slide-num-corner white'>32</div>
+      </section>
+
+      <!-- Slide 33: Preliminary Results Plots & Cutouts -->
+      <section id='slide-33'>
+        <div class='top-bar'></div>
+        <img src='assets/images/page_33_img_1.jpeg' alt='Polar-ring galaxy candidate cutout' style='position:absolute; left:83.2px; top:108.6px; width:354.6px; height:354.7px; object-fit:contain;'>
+        <img src='assets/images/page_33_img_2.png' alt='PolarCNN Reviewed Candidates Charts' style='position:absolute; left:480px; top:103.9px; width:411px; height:203.8px; object-fit:contain;'>
+        <img src='assets/images/page_33_img_3.png' alt='Candidate 102160338 FITS flux map' style='position:absolute; left:489.5px; top:318.3px; width:191.5px; height:170px; object-fit:contain;'>
+        <img src='assets/images/page_33_img_4.png' alt='Candidate 102021016 FITS flux map' style='position:absolute; left:698px; top:318.3px; width:193px; height:170px; object-fit:contain;'>
+      </section>
+
+    </div>
+  </div>
+
+  <script src='https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js'></script>
+  <script src='https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js'></script>
+  <script>
+    Reveal.initialize({
+      width: 960,
+      height: 540,
+      margin: 0.04,
+      minScale: 0.2,
+      maxScale: 2.5,
+      controls: true,
+      progress: true,
+      slideNumber: false,
+      hash: true,
+      center: false,
+      transition: 'none',
+      plugins: [ RevealMath.KaTeX ]
+    });
+  </script>
+</body>
+</html>
